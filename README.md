@@ -1,36 +1,37 @@
-# Sistematización de Métodos Estadísticos - Grupo 02
+# Sistematización de Métodos Estadísticos — Grupo 02
 ## Tamizaje de Trastorno del Espectro Autista (TEA) en Población Infantil
 
 ## Descripción del proyecto
-Repositorio del Grupo 02 destinado a la documentación reproducible del proceso de limpieza, análisis estadístico y visualización de datos sobre el tamizaje de Trastorno del Espectro Autista (TEA) en niños de 4 a 11 años (`n = 292`), desarrollado en RStudio y Quarto para el curso de Métodos Estadísticos (UPSJB).
+Repositorio del Grupo 02 destinado a la documentación reproducible del proceso de limpieza, análisis estadístico, modelamiento y visualización de datos sobre el tamizaje de Trastorno del Espectro Autista (TEA) en niños de 4 a 11 años (`n = 292`), desarrollado en RStudio y Quarto para el curso de Métodos Estadísticos | UPSJB.
 
 ## Objetivo general
-Sistematizar los procedimientos de análisis estadístico mediante documentos reproducibles para evaluar los factores sociodemográficos, clínicos y puntajes asociados al tamizaje positivo de TEA infantil.
+Sistematizar los procedimientos de análisis estadístico mediante documentos reproducibles para evaluar los factores sociodemográficos y clínicos asociados al tamizaje positivo de TEA infantil.
 
 ## Objetivos específicos
-- Organizar y depurar la base de datos de tamizaje infantil (`autismo.csv` → `autismo_procesado_final.csv`).
-- Aplicar métodos estadísticos descriptivos para caracterizar la muestra (`n = 292`).
-- Aplicar pruebas de normalidad y métodos estadísticos inferenciales (asociación bivariada y modelos de regresión).
-- Elaborar tablas y gráficos estadísticos reproducibles en R (`ggplot2`).
-- Documentar e interpretar los resultados obtenidos en formato académico.
+- Depurar, estandarizar y acondicionar la base de datos de tamizaje infantil (`autismo.csv` → `autismo_procesado_final.csv`).
+- Describir el perfil sociodemográfico y clínico de la muestra (`n = 292`) mediante medidas de resumen y Tabla 1 (`gtsummary`).
+- Visualizar distribuciones y relaciones entre variables con `ggplot2`, `gridExtra` y `GGally`.
+- Estimar tamaño de muestra (`epiR`), evaluar supuestos de normalidad y bondad de ajuste (`shapiro.test`, `chisq.test`), y aplicar pruebas paramétricas (`t.test`, `aov`, `TukeyHSD`).
+- Ajustar modelos de regresión lineal (`lm`), regresión logística univariada y multivariada (`glm`, `step`, `performance`) y regresión de Poisson.
+- Aplicar técnicas de agrupamiento no supervisado (clustering jerárquico y K-means) e imputación múltiple de datos perdidos (`mice`, `ggmice`).
 
 ## Metodología
-1. Recolección e importación de la base de datos original (`autismo.csv`).
-2. Limpieza, tratamiento de valores faltantes (`?` → `NA`) y recodificación (`autismo_procesado_final.csv`).
-3. Análisis estadístico descriptivo (frecuencias, proporciones, media, desviación estándar, mediana y rango intercuartílico).
-4. Análisis estadístico inferencial (pruebas de normalidad, Chi-cuadrado, U de Mann-Whitney y regresión logística).
-5. Visualización de resultados.
-6. Interpretación y conclusiones en documento Quarto (`.qmd`).
+1. Importación e inspección de la base de datos original (`autismo.csv`).
+2. Limpieza, eliminación de ítems redundantes y acondicionamiento de variables clínicas (`autismo_procesado_final.csv`).
+3. Análisis descriptivo, Tabla 1 y visualización gráfica.
+4. Cálculo de tamaño de muestra, pruebas de bondad de ajuste, t de Student, ANOVA y regresión lineal simple.
+5. Regresión logística binaria (univariada y multivariada con evaluación de AIC y VIF) y regresión de Poisson.
+6. Clustering (jerárquico y K-means) e imputación múltiple con MICE.
+7. Interpretación clínica y redacción de conclusiones en documentos reproducibles.
 
 ## Estructura del repositorio
 - `datos/`: Bases de datos original y procesada, y diccionario de variables.
-- `scripts/`: Scripts en R y documento Quarto (`.qmd`) del análisis reproducible.
-- `resultados/`: Tablas resumen y reporte compilado.
-- `graficos/`: Visualizaciones estadísticas exportadas.
+- `scripts/`: Scripts en R y documentos Quarto (`.qmd`) del análisis reproducible.
+- `resultados/`: Tablas exportadas (`.docx`) y reportes renderizados desde Quarto.
+- `graficos/`: Visualizaciones estadísticas exportadas en `.png`.
 - `documentos/`: Planteamiento del problema, metodología, informe final y referencias.
 
 ## Integrantes — Grupo 02
--
 -
 -
 -
