@@ -1,4 +1,4 @@
-# Sistematización de Métodos Estadísticos — Grupo 02
+# Sistematización de Métodos Estadísticos - Grupo 02
 ## Tamizaje de Trastorno del Espectro Autista (TEA) en Población Infantil
 
 ## Descripción del proyecto
