@@ -12,3 +12,4 @@ Esta carpeta contiene los códigos en R y documentos reproducibles en Quarto uti
 
 ## Herramientas
 - R / RStudio
+- Quarto (`.qmd`)
