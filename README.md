@@ -36,6 +36,8 @@ Sistematizar los procedimientos de análisis estadístico mediante documentos re
 -
 -
 -
+-
+-
 
 ## Estado del proyecto
 En desarrollo.
