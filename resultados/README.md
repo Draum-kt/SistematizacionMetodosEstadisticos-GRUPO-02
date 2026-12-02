@@ -1,9 +1,10 @@
 # Resultados estadísticos
-Esta carpeta almacena los resultados obtenidos durante el análisis de datos.
+
+Esta carpeta almacena las salidas numéricas y reportes compilados obtenidos durante el análisis de datos en RStudio y Quarto.
+
 ## Contenido
-- Tablas de frecuencias.
-- Medidas de tendencia central.
-- Medidas de dispersión.
-- Pruebas de hipótesis.
-- Análisis de correlación.
-- Interpretación de resultados.
+- Tablas de frecuencias y proporciones.
+- Medidas de tendencia central y dispersión.
+- Pruebas de hipótesis e intervalos de confianza.
+- Modelos de regresión logística (Odds Ratios e IC 95%).
+- Reporte reproducible renderizado desde Quarto.
