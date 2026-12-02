@@ -1,6 +1,6 @@
 # Documentación del proyecto
 
-Esta carpeta contiene la documentación metodológica, clínica y académica del estudio del Grupo 02.
+Esta carpeta contiene la documentación metodológica, clínica y académica del estudio.
 
 ## Contenido
 - Planteamiento del problema y justificación.
