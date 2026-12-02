@@ -7,4 +7,4 @@ Esta carpeta contiene la documentación metodológica, clínica y académica del
 - Objetivos de investigación.
 - Metodología estadística y diccionario de variables.
 - Interpretación clínica y epidemiológica de resultados.
-- Conclusiones y referencias bibliográficas?.
+- Conclusiones y referencias bibliográficas.
