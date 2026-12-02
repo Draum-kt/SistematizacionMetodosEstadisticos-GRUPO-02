@@ -1,0 +1,293 @@
+id,edad,log_edad,edad_binaria,grupo_etario,genero,etnicidad,pais_residencia,ictericia_al_nacer,diagnostico_autismo,uso_previo_app,quien_completa_prueba,resultado,edad_primeras_palabras_meses,puntaje_comunicacion_social,tiempo_evaluacion_min,consultas_pediatricas_anio,diagnostico_tea
+1,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Jordan,No,No,No,Padre/Madre,5,13.1,56.6,29.0,2,No
+2,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Oriente Medio,Jordan,No,No,No,Padre/Madre,5,10.0,40.0,22.7,3,No
+3,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Jordan,No,No,Sí,Desconocido,5,15.5,61.7,21.6,5,No
+4,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Otros/Desconocido,Jordan,Sí,No,No,Desconocido,4,14.5,52.4,18.3,1,No
+5,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Estados Unidos,Sí,No,No,Padre/Madre,10,23.3,63.0,30.4,5,Sí
+6,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Egypt,No,Sí,No,Desconocido,5,16.7,59.2,27.4,3,No
+7,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,7,16.0,70.5,28.1,8,Sí
+8,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Oriente Medio,Baréin,No,No,No,Padre/Madre,8,13.6,67.3,32.3,1,Sí
+9,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Oriente Medio,Baréin,No,No,No,Padre/Madre,7,20.7,51.8,20.2,2,Sí
+10,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Otros/Desconocido,Austria,No,Sí,No,Desconocido,5,14.7,,18.6,0,No
+11,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Reino Unido,Sí,No,No,Autocompletado,7,18.5,70.5,32.8,0,Sí
+12,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Otros/Desconocido,Kuwait,No,No,No,Desconocido,3,12.6,49.6,30.5,2,No
+13,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Estados Unidos,Sí,No,No,Padre/Madre,9,12.3,64.3,31.8,4,Sí
+14,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Negro,Emiratos Árabes Unidos,No,No,No,Padre/Madre,2,17.4,62.1,28.0,3,No
+15,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Blanco-Europeo,Europe,No,No,No,Padre/Madre,10,20.2,71.8,26.3,4,Sí
+16,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Malta,No,No,No,Padre/Madre,10,19.4,75.2,25.4,2,Sí
+17,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático del Sur,Bulgaria,No,No,No,Padre/Madre,9,20.8,75.1,27.5,0,Sí
+18,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Otros/Desconocido,Estados Unidos,No,No,No,Padre/Madre,1,10.5,39.7,23.2,2,No
+19,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Estados Unidos,No,Sí,No,Padre/Madre,8,26.2,62.5,13.3,6,Sí
+20,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Egypt,No,No,No,Desconocido,8,17.7,70.8,33.6,2,Sí
+21,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Blanco-Europeo,Sudáfrica,Sí,No,No,Padre/Madre,8,,56.5,36.5,4,Sí
+22,9.0,2.19722457733622,>= 7 años,9-11 años,Femenino,Otros/Desconocido,Egypt,No,No,No,Desconocido,5,16.9,54.0,17.2,0,No
+23,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,3,8.0,51.4,23.6,1,No
+24,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Asiático del Sur,India,No,No,No,Padre/Madre,5,19.9,65.4,20.1,2,No
+25,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Otros/Desconocido,Egypt,No,No,No,Desconocido,8,18.9,59.0,22.2,2,Sí
+26,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Blanco-Europeo,Reino Unido,No,Sí,No,Familiar,6,10.3,51.2,26.8,1,No
+27,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Oriente Medio,Afghanistan,No,No,No,Autocompletado,6,13.3,48.5,28.1,0,No
+28,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Blanco-Europeo,Estados Unidos,Sí,No,Sí,Padre/Madre,10,27.4,74.3,21.5,4,Sí
+29,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Emiratos Árabes Unidos,No,Sí,No,Desconocido,5,14.9,63.1,29.8,2,No
+30,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Otros/Desconocido,Georgia,Sí,Sí,No,Padre/Madre,3,11.1,50.0,26.8,2,No
+31,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,10,18.2,63.8,24.0,4,Sí
+32,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Nueva Zelanda,Sí,No,No,Padre/Madre,4,15.7,65.3,31.7,2,No
+33,,,,,Masculino,Otros/Desconocido,Egypt,No,No,No,Desconocido,7,16.7,78.9,26.5,1,Sí
+34,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático del Sur,India,Sí,No,No,Profesional de salud,5,12.6,65.6,28.1,5,No
+35,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Asiático del Sur,India,Sí,No,No,Padre/Madre,5,18.3,55.1,22.9,3,No
+36,7.0,1.94591014905531,>= 7 años,6-8 años,Femenino,Oriente Medio,Syria,Sí,No,No,Padre/Madre,1,17.2,45.6,21.7,3,No
+37,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Otros/Desconocido,Syria,No,No,No,Desconocido,3,14.5,55.9,33.6,5,No
+38,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Asiático,Nueva Zelanda,No,No,No,Padre/Madre,2,14.3,50.2,22.0,3,No
+39,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Reino Unido,Sí,No,No,Padre/Madre,10,19.2,71.6,34.7,5,Sí
+40,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,8,17.3,67.9,33.7,5,Sí
+41,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Jordan,Sí,No,No,Desconocido,6,14.5,55.8,31.4,6,No
+42,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Oriente Medio,Afghanistan,No,No,No,Padre/Madre,1,14.9,,35.6,4,No
+43,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Oriente Medio,Jordan,No,No,No,Padre/Madre,4,,63.3,27.1,2,No
+44,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Otros/Desconocido,Jordan,No,No,No,Desconocido,8,15.0,81.5,35.1,2,Sí
+45,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Oriente Medio,Jordan,No,No,No,Padre/Madre,2,17.5,66.7,24.8,1,No
+46,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Oriente Medio,Iraq,Sí,No,No,Familiar,5,19.9,68.9,29.9,4,No
+47,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Oriente Medio,Iraq,Sí,No,No,Familiar,4,11.8,60.5,23.7,2,No
+48,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Jordan,No,No,No,Desconocido,7,,63.5,34.1,1,Sí
+49,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Blanco-Europeo,Nueva Zelanda,Sí,No,No,Padre/Madre,7,19.5,66.1,28.9,5,Sí
+50,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Oriente Medio,Jordan,No,Sí,No,Padre/Madre,2,15.2,71.7,29.1,3,No
+51,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Otros/Desconocido,Jordan,Sí,No,No,Desconocido,4,,54.7,12.0,2,No
+52,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,6,11.3,64.3,33.6,1,No
+53,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Jordan,No,No,No,Desconocido,6,8.0,48.7,27.0,1,No
+54,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,Sí,No,No,Padre/Madre,9,20.5,73.7,26.6,3,Sí
+55,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Emiratos Árabes Unidos,No,No,No,Desconocido,5,8.0,55.3,30.0,1,No
+56,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,2,16.1,63.7,30.8,2,No
+57,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Arabia Saudita,No,No,No,Desconocido,2,17.4,,27.8,2,No
+58,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Georgia,No,No,No,Padre/Madre,9,15.4,66.0,34.6,2,Sí
+59,9.0,2.19722457733622,>= 7 años,9-11 años,Femenino,Oriente Medio,Armenia,No,No,No,Profesional de salud,8,20.5,83.0,19.9,3,Sí
+60,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Hispano/Latino,Estados Unidos,No,Sí,No,Padre/Madre,7,22.2,75.4,26.7,4,Sí
+61,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Turco,Turkey,No,No,No,Familiar,3,16.8,70.1,21.1,2,No
+62,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,9,17.3,62.1,28.4,1,Sí
+63,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Australia,Sí,No,No,Padre/Madre,6,15.6,50.3,26.5,3,No
+64,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Asiático,Pakistan,Sí,No,No,Padre/Madre,9,19.3,59.0,21.3,4,Sí
+65,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Oriente Medio,Estados Unidos,No,No,No,Padre/Madre,5,11.9,38.2,21.6,1,No
+66,,,,,Masculino,Oriente Medio,Jordan,No,No,No,Padre/Madre,1,12.8,39.6,27.5,3,No
+67,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,3,16.6,58.1,23.3,1,No
+68,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,4,,50.5,27.9,5,No
+69,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Otros/Desconocido,Pakistan,No,Sí,No,Desconocido,5,17.1,50.6,33.4,1,No
+70,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Canada,No,Sí,No,Padre/Madre,9,20.2,67.2,28.8,0,Sí
+71,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Asiático,Oman,No,No,No,Padre/Madre,5,13.8,48.6,31.6,1,No
+72,7.0,1.94591014905531,>= 7 años,6-8 años,Femenino,Blanco-Europeo,Reino Unido,Sí,No,No,Padre/Madre,4,14.9,58.1,26.5,3,No
+73,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,7,19.8,,26.4,3,Sí
+74,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Oriente Medio,Canada,No,No,No,Padre/Madre,8,18.9,,31.8,2,Sí
+75,8.0,2.07944154167984,>= 7 años,6-8 años,Femenino,Oriente Medio,Canada,No,Sí,No,Padre/Madre,7,20.5,,24.7,1,Sí
+76,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,6,16.7,59.8,26.5,0,No
+77,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Otros/Desconocido,Canada,No,No,No,Padre/Madre,9,18.2,62.9,18.9,1,Sí
+78,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Nueva Zelanda,Sí,No,No,Padre/Madre,4,15.2,45.7,20.9,1,No
+79,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Hispano/Latino,Brazil,No,Sí,No,Padre/Madre,9,19.3,66.8,31.9,2,Sí
+80,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Nueva Zelanda,Sí,No,No,Padre/Madre,6,15.8,54.9,20.3,3,No
+81,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Nueva Zelanda,No,No,No,Padre/Madre,3,,54.6,26.3,0,No
+82,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Nueva Zelanda,Sí,Sí,No,Padre/Madre,9,22.2,84.6,30.7,6,Sí
+83,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,8,22.3,74.4,24.2,2,Sí
+84,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático,Corea del Sur,No,No,No,Padre/Madre,5,10.1,56.8,34.5,5,No
+85,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,6,19.0,62.1,30.7,1,No
+86,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,9,22.5,69.0,18.7,2,Sí
+87,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,7,,70.3,19.5,2,Sí
+88,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Sudáfrica,No,No,No,Padre/Madre,10,26.4,75.2,28.7,1,Sí
+89,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Hispano/Latino,Costa Rica,No,Sí,No,Padre/Madre,5,16.5,68.3,27.7,2,No
+90,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Hispano/Latino,Estados Unidos,No,No,No,Padre/Madre,9,20.4,59.5,27.8,1,Sí
+91,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,8,24.2,82.1,30.8,3,Sí
+92,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Reino Unido,Sí,Sí,No,Familiar,5,13.7,,20.1,2,No
+93,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,8,15.2,73.5,27.3,2,Sí
+94,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,8,17.7,76.0,28.4,6,Sí
+95,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Hispano/Latino,Estados Unidos,No,No,No,Padre/Madre,10,19.3,58.5,25.4,0,Sí
+96,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Hispano/Latino,Estados Unidos,No,No,No,Padre/Madre,7,20.0,66.2,26.1,1,Sí
+97,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Sweden,No,No,No,Padre/Madre,8,21.0,76.5,19.5,1,Sí
+98,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,8,24.2,85.8,31.3,3,Sí
+99,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Estados Unidos,No,Sí,No,Padre/Madre,8,17.4,65.3,34.5,6,Sí
+100,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,No,Sí,No,Padre/Madre,2,11.8,45.3,27.2,5,No
+101,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Reino Unido,Sí,Sí,No,Familiar,6,16.7,54.4,21.1,1,No
+102,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Asiático,Filipinas,No,No,No,Padre/Madre,7,18.6,67.7,23.7,1,Sí
+103,9.0,2.19722457733622,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,2,14.3,49.5,21.8,3,No
+104,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Otros/Desconocido,Estados Unidos,No,No,No,Familiar,5,10.1,39.2,17.9,0,No
+105,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Malaysia,No,Sí,No,Padre/Madre,4,17.9,64.2,27.6,3,No
+106,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Filipinas,Sí,No,No,Padre/Madre,8,20.8,80.2,26.4,8,Sí
+107,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Reino Unido,Sí,No,No,Padre/Madre,8,17.8,62.1,28.8,1,Sí
+108,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Reino Unido,Sí,Sí,No,Padre/Madre,3,24.4,74.8,22.6,3,No
+109,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Asiático,Argentina,No,No,No,Padre/Madre,4,10.7,44.0,15.3,0,No
+110,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Asiático,Japón,No,No,No,Padre/Madre,3,17.8,77.8,24.7,5,No
+111,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Syria,No,No,No,Desconocido,7,16.9,73.0,29.8,6,Sí
+112,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,3,11.8,65.5,24.9,2,No
+113,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,7,15.0,49.2,28.0,4,Sí
+114,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,9,22.0,70.3,37.2,2,Sí
+115,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,6,12.6,,26.0,2,No
+116,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Asiático,India,Sí,No,No,Familiar,10,17.2,,20.6,1,Sí
+117,10.0,2.30258509299405,>= 7 años,9-11 años,Femenino,Asiático,Estados Unidos,No,No,No,Padre/Madre,9,17.4,45.4,15.1,2,Sí
+118,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,6,15.9,54.2,23.9,0,No
+119,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Bangladés,No,No,No,Familiar,6,18.3,74.5,29.4,1,No
+120,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Bangladés,No,Sí,No,Padre/Madre,4,16.8,64.1,28.1,7,No
+121,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Bangladés,No,No,No,Familiar,7,22.8,,26.6,2,Sí
+122,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,5,19.0,62.5,14.7,0,No
+123,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Familiar,10,17.5,64.3,26.0,1,Sí
+124,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Qatar,Sí,No,No,Desconocido,5,15.7,68.2,27.0,3,No
+125,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Blanco-Europeo,Ireland,Sí,No,No,Padre/Madre,8,21.7,72.8,29.2,2,Sí
+126,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,8,21.3,78.1,30.9,3,Sí
+127,,,,,Masculino,Otros/Desconocido,Jordan,Sí,No,No,Desconocido,7,19.3,61.8,27.2,7,Sí
+128,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Asiático,Reino Unido,Sí,No,No,Padre/Madre,7,23.9,77.9,27.2,4,Sí
+129,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Asiático,India,No,No,Sí,Padre/Madre,6,14.0,53.5,23.0,0,No
+130,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Estados Unidos,Sí,No,No,Padre/Madre,7,18.3,65.4,34.4,2,Sí
+131,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Nueva Zelanda,No,No,Sí,Padre/Madre,9,20.1,56.6,21.8,0,Sí
+132,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Nueva Zelanda,No,No,No,Padre/Madre,4,14.2,38.6,21.2,5,No
+133,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Blanco-Europeo,Reino Unido,Sí,Sí,No,Padre/Madre,6,12.8,57.8,28.2,2,No
+134,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Negro,Canada,No,No,No,Padre/Madre,5,18.3,64.1,38.3,1,No
+135,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Reino Unido,No,Sí,No,Padre/Madre,9,20.3,80.0,34.8,4,Sí
+136,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Blanco-Europeo,Romania,No,No,No,Padre/Madre,5,17.9,63.4,24.5,1,No
+137,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Reino Unido,Sí,No,No,Padre/Madre,7,22.8,90.7,26.2,4,Sí
+138,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Hispano/Latino,Estados Unidos,No,No,No,Padre/Madre,0,11.0,55.0,22.9,2,No
+139,,,,,Masculino,Otros/Desconocido,Qatar,Sí,No,Sí,Desconocido,6,16.7,64.2,23.9,2,No
+140,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Reino Unido,Sí,Sí,No,Padre/Madre,10,18.7,67.1,22.0,4,Sí
+141,7.0,1.94591014905531,>= 7 años,6-8 años,Femenino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,8,19.9,69.6,25.2,4,Sí
+142,10.0,2.30258509299405,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Países Bajos,No,No,No,Padre/Madre,6,16.9,49.0,18.9,2,No
+143,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,7,16.8,74.0,29.9,3,Sí
+144,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Familiar,7,,68.8,34.8,0,Sí
+145,7.0,1.94591014905531,>= 7 años,6-8 años,Femenino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,6,14.9,46.6,20.3,0,No
+146,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Negro,Estados Unidos,Sí,No,No,Padre/Madre,9,18.1,72.0,37.9,4,Sí
+147,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Lebanon,Sí,No,No,Desconocido,5,13.3,48.6,38.0,1,No
+148,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Alemania,No,No,No,Profesional de salud,9,20.2,66.1,19.7,2,Sí
+149,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,6,14.4,,25.2,4,No
+150,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Latvia,No,No,Sí,Desconocido,3,16.5,65.8,30.9,2,No
+151,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático del Sur,Arabia Saudita,No,Sí,No,Padre/Madre,7,22.4,65.6,34.5,4,Sí
+152,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Negro,Estados Unidos,No,Sí,No,Padre/Madre,7,18.1,59.6,33.2,2,Sí
+153,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,Sí,No,No,Padre/Madre,6,13.2,34.1,26.2,3,No
+154,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,9,20.1,,26.4,3,Sí
+155,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Blanco-Europeo,Nueva Zelanda,No,No,No,Padre/Madre,8,19.9,71.1,27.0,1,Sí
+156,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Reino Unido,Sí,No,No,Padre/Madre,9,19.6,55.8,30.1,0,Sí
+157,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Asiático,Reino Unido,No,No,No,Padre/Madre,6,,56.1,25.6,1,No
+158,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Blanco-Europeo,Reino Unido,No,Sí,No,Padre/Madre,8,25.1,62.6,29.1,4,Sí
+159,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Reino Unido,No,Sí,No,Padre/Madre,7,15.1,55.3,22.8,1,Sí
+160,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,10,19.2,74.9,19.2,1,Sí
+161,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Otros/Desconocido,Jordan,No,No,No,Desconocido,7,18.4,62.2,18.8,3,Sí
+162,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,7,16.0,,28.8,2,Sí
+163,9.0,2.19722457733622,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Reino Unido,No,Sí,No,Padre/Madre,3,11.0,52.1,17.7,1,No
+164,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Negro,Estados Unidos,No,No,No,Padre/Madre,7,12.0,55.9,30.1,4,Sí
+165,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Familiar,4,13.9,69.0,26.0,1,No
+166,10.0,2.30258509299405,>= 7 años,9-11 años,Femenino,Otros/Desconocido,Australia,No,No,No,Autocompletado,5,,54.8,21.7,0,No
+167,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Oriente Medio,Emiratos Árabes Unidos,No,No,No,Padre/Madre,4,15.4,40.4,27.1,3,No
+168,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Australia,No,No,No,Padre/Madre,8,18.0,65.0,24.8,3,Sí
+169,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Otros/Desconocido,Rusia,Sí,No,No,Desconocido,8,21.3,63.1,27.1,2,Sí
+170,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Austria,No,No,No,Padre/Madre,9,22.4,64.1,12.8,3,Sí
+171,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Blanco-Europeo,Italia,No,No,No,Padre/Madre,5,12.5,,21.8,2,No
+172,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Australia,No,Sí,No,Familiar,4,14.1,65.9,27.5,4,No
+173,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,10,23.0,68.4,22.3,3,Sí
+174,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Otros/Desconocido,Reino Unido,Sí,No,No,Autocompletado,5,11.9,43.0,16.5,2,No
+175,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Qatar,Sí,No,Sí,Desconocido,5,20.0,71.0,28.6,0,No
+176,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,4,21.2,57.9,23.5,0,No
+177,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Reino Unido,No,No,Sí,Padre/Madre,4,13.6,56.1,21.6,3,No
+178,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,10,19.2,63.3,25.5,2,Sí
+179,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Bangladés,No,No,No,Padre/Madre,4,15.9,69.1,31.7,4,No
+180,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Bangladés,No,No,No,Padre/Madre,7,14.9,67.6,30.2,2,Sí
+181,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Otros/Desconocido,China,Sí,No,No,Desconocido,8,25.4,74.9,26.2,2,Sí
+182,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Otros/Desconocido,Pakistan,No,No,No,Desconocido,4,8.0,41.0,23.3,3,No
+183,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Hispano/Latino,Estados Unidos,No,No,Sí,Autocompletado,8,18.7,62.4,17.7,3,Sí
+184,10.0,2.30258509299405,>= 7 años,9-11 años,Femenino,Asiático,Australia,No,No,No,Padre/Madre,5,13.5,44.7,10.7,0,No
+185,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Asiático,India,No,No,No,Padre/Madre,7,25.2,79.2,22.4,4,Sí
+186,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Negro,Reino Unido,Sí,No,No,Padre/Madre,6,14.9,63.2,32.9,1,No
+187,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Estados Unidos,Sí,No,No,Padre/Madre,8,14.2,68.1,28.7,4,Sí
+188,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Negro,Nigeria,No,No,No,Padre/Madre,10,20.5,68.2,23.6,3,Sí
+189,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,6,15.6,58.2,28.0,2,No
+190,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Australia,No,Sí,No,Padre/Madre,9,24.1,70.2,30.8,0,Sí
+191,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Lebanon,No,No,No,Desconocido,7,13.2,49.9,31.8,1,Sí
+192,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Armenia,No,No,No,Padre/Madre,7,22.0,60.1,27.6,3,Sí
+193,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Hispano/Latino,Estados Unidos,No,No,No,Familiar,7,22.2,66.1,20.1,1,Sí
+194,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Reino Unido,Sí,Sí,No,Padre/Madre,6,13.7,73.0,27.5,3,No
+195,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Iraq,No,No,No,Desconocido,5,11.6,61.4,28.0,2,No
+196,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,U.S. Outlying Islands,No,No,No,Padre/Madre,3,12.5,,27.1,1,No
+197,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Negro,Australia,No,No,No,Padre/Madre,8,22.2,67.5,23.2,2,Sí
+198,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Nueva Zelanda,No,No,No,Profesional de salud,7,21.4,72.3,26.8,7,Sí
+199,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,9,17.2,69.3,32.0,4,Sí
+200,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Australia,No,Sí,No,Padre/Madre,4,18.6,54.1,15.7,0,No
+201,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Australia,Sí,Sí,No,Padre/Madre,4,19.9,67.6,17.7,3,No
+202,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Reino Unido,No,Sí,No,Padre/Madre,8,19.0,59.1,38.6,5,Sí
+203,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Familiar,4,18.3,69.3,23.6,3,No
+204,7.0,1.94591014905531,>= 7 años,6-8 años,Femenino,Asiático,India,Sí,No,No,Padre/Madre,7,17.5,62.7,34.4,4,Sí
+205,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Reino Unido,Sí,No,No,Padre/Madre,8,17.6,61.0,34.0,3,Sí
+206,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,5,14.1,51.3,31.1,2,No
+207,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Asiático,Nepal,No,No,No,Profesional de salud,8,19.7,68.6,29.9,3,Sí
+208,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,9,12.1,68.1,18.3,0,Sí
+209,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Bangladés,No,No,No,Padre/Madre,3,11.1,,27.2,3,No
+210,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Hispano/Latino,México,No,Sí,No,Padre/Madre,6,8.2,60.6,20.9,5,No
+211,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Hispano/Latino,México,No,Sí,No,Padre/Madre,7,21.9,69.1,27.2,6,Sí
+212,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,Sí,No,No,Padre/Madre,6,18.6,70.7,30.4,3,No
+213,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Malaysia,Sí,No,No,Desconocido,5,19.2,61.2,27.3,3,No
+214,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,6,8.2,62.2,17.6,1,No
+215,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,6,,63.0,26.1,2,No
+216,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Asiático,Estados Unidos,No,Sí,No,Padre/Madre,10,16.1,66.5,31.1,5,Sí
+217,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,8,,76.7,30.4,3,Sí
+218,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Turco,Turkey,No,Sí,No,Padre/Madre,1,13.9,48.7,21.0,0,No
+219,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Reino Unido,No,No,No,Padre/Madre,3,10.3,41.8,20.2,1,No
+220,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Hispano/Latino,Estados Unidos,No,No,No,Padre/Madre,9,25.2,76.5,27.9,7,Sí
+221,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,10,14.0,50.1,18.9,3,Sí
+222,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Estados Unidos,No,Sí,No,Padre/Madre,8,16.7,,36.3,2,Sí
+223,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,7,18.1,77.9,40.1,3,Sí
+224,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,8,18.8,70.5,26.5,3,Sí
+225,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Canada,Sí,No,No,Profesional de salud,4,14.6,46.5,20.6,0,No
+226,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Negro,Reino Unido,Sí,No,No,Padre/Madre,10,14.9,63.6,22.1,1,Sí
+227,8.0,2.07944154167984,>= 7 años,6-8 años,Femenino,Asiático del Sur,India,No,No,No,Padre/Madre,4,15.2,47.4,20.2,2,No
+228,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,7,19.5,72.9,28.2,6,Sí
+229,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Oriente Medio,Jordan,No,No,No,Profesional de salud,4,16.7,61.2,27.0,3,No
+230,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,Isle of Man,Sí,No,No,Profesional de salud,8,18.1,77.5,33.2,5,Sí
+231,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Estados Unidos,No,No,No,Padre/Madre,8,21.7,46.9,25.1,3,Sí
+232,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Libia,Sí,No,No,Desconocido,5,9.9,56.4,26.6,2,No
+233,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Libia,Sí,No,Sí,Desconocido,7,22.9,86.8,33.5,6,Sí
+234,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Rusia,No,No,No,Desconocido,8,21.4,83.2,25.5,1,Sí
+235,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Otros/Desconocido,Libia,Sí,No,No,Padre/Madre,5,15.5,65.6,25.4,1,No
+236,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Rusia,No,No,No,Desconocido,6,16.0,58.4,30.8,1,No
+237,7.0,1.94591014905531,>= 7 años,6-8 años,Femenino,Asiático,Filipinas,No,No,No,Padre/Madre,9,21.8,69.9,21.7,5,Sí
+238,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Hispano/Latino,Filipinas,Sí,No,No,Profesional de salud,5,17.2,36.5,11.2,3,No
+239,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Asiático,India,No,No,No,Padre/Madre,5,11.1,38.3,12.6,1,No
+240,11.0,2.39789527279837,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Australia,No,Sí,No,Padre/Madre,5,19.2,51.0,15.4,4,No
+241,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Asiático del Sur,Nueva Zelanda,No,No,No,Padre/Madre,6,15.2,41.1,22.4,0,No
+242,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Asiático del Sur,India,Sí,No,No,Padre/Madre,6,18.2,45.9,24.2,4,No
+243,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Otros/Desconocido,Arabia Saudita,Sí,No,No,Desconocido,3,15.8,51.2,30.2,1,No
+244,9.0,2.19722457733622,>= 7 años,9-11 años,Femenino,Otros/Desconocido,Arabia Saudita,Sí,No,No,Desconocido,3,11.3,35.0,23.0,5,No
+245,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Otros/Desconocido,Jordan,Sí,No,No,Desconocido,6,11.0,48.6,23.8,5,No
+246,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Oriente Medio,Jordan,No,No,No,Padre/Madre,6,15.9,46.1,31.5,4,No
+247,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Oriente Medio,Emiratos Árabes Unidos,Sí,No,No,Padre/Madre,4,18.0,62.6,24.6,2,No
+248,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Oriente Medio,Emiratos Árabes Unidos,No,Sí,No,Padre/Madre,1,10.9,40.1,10.0,3,No
+249,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Oriente Medio,Jordan,No,No,No,Padre/Madre,3,13.4,45.7,25.1,1,No
+250,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Otros/Desconocido,Egypt,Sí,No,No,Desconocido,6,17.9,52.9,19.5,1,No
+251,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Oriente Medio,Egypt,Sí,No,No,Padre/Madre,7,17.5,,33.7,2,Sí
+252,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Otros/Desconocido,Egypt,Sí,No,No,Desconocido,8,24.4,75.2,31.8,5,Sí
+253,7.0,1.94591014905531,>= 7 años,6-8 años,Masculino,Oriente Medio,Jordan,Sí,No,No,Padre/Madre,7,20.8,67.8,27.2,3,Sí
+254,9.0,2.19722457733622,>= 7 años,9-11 años,Femenino,Oriente Medio,Egypt,No,No,No,Padre/Madre,8,22.6,67.3,20.5,3,Sí
+255,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Oriente Medio,Emiratos Árabes Unidos,Sí,No,No,Padre/Madre,5,12.3,49.8,33.2,3,No
+256,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,5,20.3,58.9,28.7,3,No
+257,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático,India,No,Sí,No,Padre/Madre,4,18.2,63.3,34.3,2,No
+258,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Asiático del Sur,Armenia,No,No,No,Profesional de salud,10,20.0,69.4,30.3,4,Sí
+259,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,4,17.1,42.3,23.0,3,No
+260,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Negro,Estados Unidos,No,No,No,Padre/Madre,8,19.7,68.7,33.9,2,Sí
+261,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Italia,No,No,No,Padre/Madre,6,19.0,60.4,27.2,4,No
+262,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Asiático,India,No,No,No,Padre/Madre,5,14.3,61.2,24.6,4,No
+263,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Negro,Canada,No,No,No,Padre/Madre,10,18.0,79.0,34.6,1,Sí
+264,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Asiático,India,No,No,Sí,Familiar,6,14.1,74.7,26.1,1,No
+265,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,8,19.6,58.2,19.4,2,Sí
+266,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Negro,India,Sí,No,No,Padre/Madre,8,19.1,69.0,21.7,6,Sí
+267,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,5,8.8,56.9,25.5,3,No
+268,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Reino Unido,No,No,No,Padre/Madre,9,22.4,60.5,28.7,3,Sí
+269,10.0,2.30258509299405,>= 7 años,9-11 años,Masculino,Otros/Desconocido,Pakistan,Sí,No,No,Desconocido,7,15.8,44.5,22.0,6,Sí
+270,9.0,2.19722457733622,>= 7 años,9-11 años,Masculino,Oriente Medio,Nueva Zelanda,Sí,No,No,Padre/Madre,4,13.1,33.6,20.5,5,No
+271,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático,India,No,No,No,Padre/Madre,7,17.7,70.6,30.7,2,Sí
+272,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Reino Unido,No,Sí,No,Padre/Madre,3,18.3,57.2,19.2,2,No
+273,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Negro,Ghana,No,No,No,Padre/Madre,3,8.0,58.7,26.7,1,No
+274,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Australia,No,Sí,No,Padre/Madre,9,,58.9,38.4,5,Sí
+275,8.0,2.07944154167984,>= 7 años,6-8 años,Masculino,Blanco-Europeo,Estados Unidos,Sí,No,No,Padre/Madre,9,26.5,85.1,24.7,3,Sí
+276,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Asiático,India,No,No,No,Profesional de salud,4,18.9,64.9,24.7,4,No
+277,11.0,2.39789527279837,>= 7 años,9-11 años,Masculino,Asiático,India,No,No,No,Padre/Madre,6,20.2,70.8,17.3,0,No
+278,10.0,2.30258509299405,>= 7 años,9-11 años,Femenino,Asiático,India,No,No,No,Padre/Madre,7,18.0,44.8,25.5,3,Sí
+279,6.0,1.79175946922806,< 7 años,6-8 años,Femenino,Blanco-Europeo,Reino Unido,No,No,No,Padre/Madre,4,18.6,67.0,30.7,1,No
+280,6.0,1.79175946922806,< 7 años,6-8 años,Masculino,Asiático,India,No,Sí,No,Padre/Madre,9,19.4,66.4,27.7,2,Sí
+281,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Negro,India,No,Sí,No,Padre/Madre,2,14.4,60.5,31.7,2,No
+282,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Blanco-Europeo,Australia,No,No,No,Padre/Madre,6,8.8,56.0,26.9,3,No
+283,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Blanco-Europeo,Reino Unido,Sí,No,No,Padre/Madre,6,14.4,52.9,24.7,1,No
+284,5.0,1.6094379124341,< 7 años,4-5 años,Masculino,Otros/Desconocido,Estados Unidos,No,No,No,Padre/Madre,4,13.8,47.7,30.1,4,No
+285,10.0,2.30258509299405,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Australia,No,No,No,Profesional de salud,6,8.0,53.5,18.2,0,No
+286,10.0,2.30258509299405,>= 7 años,9-11 años,Femenino,Blanco-Europeo,Australia,No,No,No,Profesional de salud,8,15.7,63.0,22.9,2,Sí
+287,5.0,1.6094379124341,< 7 años,4-5 años,Femenino,Hispano/Latino,Bután,Sí,No,No,Padre/Madre,9,17.9,77.4,37.4,7,Sí
+288,7.0,1.94591014905531,>= 7 años,6-8 años,Femenino,Blanco-Europeo,Reino Unido,Sí,Sí,No,Padre/Madre,10,16.3,75.5,28.0,1,Sí
+289,7.0,1.94591014905531,>= 7 años,6-8 años,Femenino,Blanco-Europeo,Australia,Sí,Sí,No,Padre/Madre,4,18.2,78.5,16.6,7,No
+290,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Hispano/Latino,Brazil,No,No,No,Padre/Madre,7,,73.1,35.3,5,Sí
+291,4.0,1.38629436111989,< 7 años,4-5 años,Masculino,Asiático del Sur,India,No,No,No,Padre/Madre,9,19.8,67.0,26.4,0,Sí
+292,4.0,1.38629436111989,< 7 años,4-5 años,Femenino,Asiático del Sur,India,No,No,No,Padre/Madre,3,18.4,64.4,24.8,3,No
