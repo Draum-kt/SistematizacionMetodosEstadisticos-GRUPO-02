@@ -32,12 +32,11 @@ Sistematizar los procedimientos de análisis estadístico mediante documentos re
 - `documentos/`: Planteamiento del problema, metodología, informe final y referencias.
 
 ## Integrantes — Grupo 02
--
--
--
--
--
--
+- Capellan Yaresi Jazmín Julieta
+- Ochoa Fajardo Josmary
+- Quispe Gameros Luana
+- Santos Vásquez Mayra Elizeth
+- Zevallos Pérez William Raúl
 
 ## Estado del proyecto
 En desarrollo.
