@@ -1,0 +1,421 @@
+---
+title: "01 - Estadística Descriptiva y Visualización de Datos (TEA Infantil)"
+subtitle: "Grupo 02"
+author:
+  - "Capellan Yaresi Jazmín Julieta"
+  - "Ochoa Fajardo Josmary"
+  - "Quispe Gameros Luana"
+  - "Santos Vásquez Mayra Elizeth"
+  - "Zevallos Pérez William Raúl"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+# 1. Configuración inicial y carga de paquetes
+
+Dejamos preparado los paquetes que usaremos para esta parte:
+
+```{r}
+#| label: instalar-paquetes
+#| eval: false
+
+# install.packages(c("tidyverse", "here", "rio", "janitor",
+#                    "gtsummary", "finalfit", "flextable",
+#                    "gridExtra", "GGally", "forcats"))
+```
+
+A continuación, cargamos en memoria todas las librerías que usaremos durante la sesión mediante `library()` y ejecutamos `dir.create()` para asegurar que existan las carpetas de salida (`graficos/` y `resultados/`) dentro del proyecto antes de exportar archivos.
+
+```{r}
+#| label: cargar-paquetes
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(here)
+library(rio)
+library(janitor)
+library(gtsummary)   # Tabla 1 descriptiva
+library(finalfit)    # Etiquetas con ff_label()
+library(flextable)   # Exportación de tablas a Word (.docx)
+library(gridExtra)   # Múltiples gráficos en una misma figura
+library(GGally)      # Matriz de correlaciones ggpairs()
+library(forcats)     # Ordenamiento de factores (fct_infreq)
+
+# Asegurar que existan las carpetas de salida
+dir.create(here("graficos"), showWarnings = FALSE, recursive = TRUE)
+dir.create(here("resultados"), showWarnings = FALSE, recursive = TRUE)
+```
+
+# 2. Importación e inspección de datos
+
+Importamos la base depurada `autismo_procesado_final.csv` desde la carpeta `datos/`. Luego la convertimos a formato tibble y revisamos sus dimensiones
+
+```{r}
+#| label: importar-datos
+
+data_autismo_0 <- import(here("datos", "autismo_procesado_final.csv")) |>
+  as_tibble()
+
+dim(data_autismo_0)
+glimpse(data_autismo_0)
+```
+
+Una vez verificadas las 292 observaciones y 18 variables, transformamos las variables categóricas de texto a tipo `factor` con sus niveles ordenados y asignamos etiquetas descriptivas en español usando `ff_label()` del paquete `finalfit`.
+
+```{r}
+#| label: preparar-factores
+
+data_autismo <- data_autismo_0 |>
+  mutate(edad = ff_label(edad, "Edad (años)"),
+    grupo_etario = factor(
+      grupo_etario,
+      levels = c("4-5 años", "6-8 años", "9-11 años")
+    ) |> ff_label("Grupo etario"),
+    edad_binaria = factor(
+      edad_binaria,
+      levels = c("< 7 años", ">= 7 años")
+    ) |> ff_label("Edad dicotomizada"),
+    genero = factor(
+      genero,
+      levels = c("Femenino", "Masculino")
+    ) |> ff_label("Sexo"),
+    etnicidad = as.factor(etnicidad) |> ff_label("Etnicidad"),
+    ictericia_al_nacer = factor(
+      ictericia_al_nacer,
+      levels = c("No", "Sí")
+    ) |> ff_label("Ictericia neonatal"),
+    diagnostico_autismo = factor(
+      diagnostico_autismo,
+      levels = c("No", "Sí")
+    ) |> ff_label("Antecedente familiar de TEA"),
+    uso_previo_app = factor(
+      uso_previo_app,
+      levels = c("No", "Sí")
+    ) |> ff_label("Uso previo de app"),
+    quien_completa_prueba = as.factor(quien_completa_prueba) |>
+      ff_label("Quién completa la prueba"),
+    resultado = ff_label(resultado, "Puntaje total de tamizaje (0-10)"),
+    edad_primeras_palabras_meses = ff_label(
+      edad_primeras_palabras_meses,
+      "Edad de primeras palabras (meses)"
+    ),
+    puntaje_comunicacion_social = ff_label(
+      puntaje_comunicacion_social,
+      "Índice de comunicación social (pts)"
+    ),
+    tiempo_evaluacion_min = ff_label(
+      tiempo_evaluacion_min,
+      "Tiempo de evaluación clínica (min)"
+    ),
+    consultas_pediatricas_anio = ff_label(
+      consultas_pediatricas_anio,
+      "Consultas pediátricas al año"
+    ),
+    diagnostico_tea = factor(
+      diagnostico_tea,
+      levels = c("No", "Sí")) |> ff_label("Tamizaje positivo de TEA"))
+```
+
+# 3. Resumen estadístico descriptivo
+
+## 3.1 Variables categóricas y numéricas
+
+Calculamos las frecuencias absolutas y relativas del desenlace principal. Además, agrupamos la muestra para obtener la media, desviación estándar y mediana de todas las variables numéricas según el resultado del tamizaje.
+
+```{r}
+#| label: resumen-basico
+
+# Frecuencias simples y relativas del desenlace
+table(data_autismo$diagnostico_tea, useNA = "ifany")
+prop.table(table(data_autismo$diagnostico_tea, useNA = "ifany"))
+
+# Resumen de variables numéricas según diagnóstico TEA
+data_autismo |>
+  group_by(diagnostico_tea) |>
+  summarise(
+    n = n(),
+    across(
+      .cols = c(edad, resultado, edad_primeras_palabras_meses,
+                puntaje_comunicacion_social, tiempo_evaluacion_min,
+                consultas_pediatricas_anio),
+      .fns = list(
+        media = ~ mean(.x, na.rm = TRUE),
+        de    = ~ sd(.x, na.rm = TRUE),
+        med   = ~ median(.x, na.rm = TRUE))))
+```
+
+## 3.2 Tabla 1 descriptiva con `gtsummary` y exportación a Word
+
+Aquí construimos la **Tabla 1** epidemiológica utilizando `tbl_summary()` en español y con estilo editorial JAMA (`theme_gtsummary_journal("jama")`), comparando las características sociodemográficas y clínicas entre los niños con tamizaje negativo y positivo. Para despues ser exportada a `resultados/tabla_01_descriptiva.docx` mediante `flextable`.
+
+```{r}
+#| label: tabla-1
+#| message: false
+#| warning: false
+
+theme_gtsummary_language(language = "es")
+theme_gtsummary_journal(journal = "jama")
+
+tabla_1 <- data_autismo |>
+  select(
+    edad, grupo_etario, genero, etnicidad,
+    ictericia_al_nacer, diagnostico_autismo,
+    resultado, edad_primeras_palabras_meses,
+    puntaje_comunicacion_social, tiempo_evaluacion_min,
+    consultas_pediatricas_anio, diagnostico_tea
+  ) |>
+  tbl_summary(
+    by = diagnostico_tea,
+    missing_text = "Datos perdidos"
+  ) |>
+  modify_spanning_header(all_stat_cols() ~ "**Tamizaje positivo de TEA**") |>
+  add_overall(last = FALSE) |>
+  bold_labels()
+
+tabla_1
+
+# Exportar Tabla 1 a la carpeta resultados/
+tabla_1 |>
+  as_flex_table() |>
+  save_as_docx(path = here("resultados", "tabla_01_descriptiva.docx"))
+```
+
+# 4. Visualización de datos (`ggplot2`, `gridExtra`, `GGally`)
+
+En esta sección generamos las representaciones gráficas exploratorias del estudio, todos los gráficos se muestran en el informe y se guardan automáticamente en la carpeta `graficos/` en formato `.png` (300 dpi).
+
+## 4.1 Gráficos de barras (variables categóricas)
+
+Este primer gráfico muestra la distribución de frecuencias absolutas por grupo étnico, ordenando las categorías de mayor a menor mediante `fct_infreq()` y girando los ejes con `coord_flip()` para facilitar la lectura de las etiquetas.
+
+```{r}
+#| label: fig-barras-etnicidad
+#| warning: false
+
+g_bar_etnicidad <- data_autismo |>
+  ggplot(aes(x = fct_infreq(etnicidad), fill = etnicidad)) +
+  geom_bar(show.legend = FALSE) +
+  coord_flip() +
+  labs(
+    title = "Distribución de participantes por etnicidad",
+    x = "Etnicidad",
+    y = "Frecuencia"
+  ) +
+  theme_minimal()
+
+g_bar_etnicidad
+
+ggsave(filename = here("graficos", "01_barras_etnicidad.png"),
+  plot = g_bar_etnicidad,
+  width = 7, height = 4.5, dpi = 300)
+```
+
+Ahora, calculamos las proporciones internas por sexo (`group_by(genero)`) y generamos un gráfico de barras agrupadas lado a lado (`position = "dodge"`) para comparar el porcentaje de tamizaje positivo y negativo de TEA entre niñas y niños.
+
+```{r}
+#| label: fig-barras-tea-sexo
+#| warning: false
+
+g_bar_sexo_tea <- data_autismo |>
+  group_by(genero, diagnostico_tea) |>
+  count() |>
+  group_by(genero) |>
+  mutate(proporcion = n / sum(n)) |>
+  ggplot(aes(x = genero, y = proporcion, fill = diagnostico_tea)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  scale_y_continuous(labels = scales::percent_format()) +
+  labs(
+    title = "Proporción de tamizaje positivo de TEA según sexo",
+    x = "Sexo",
+    y = "Proporción (%)",
+    fill = "TEA positivo"
+  ) +
+  theme_minimal()
+
+g_bar_sexo_tea
+
+ggsave(filename = here("graficos", "02_barras_proporcion_sexo_tea.png"),
+  plot = g_bar_sexo_tea,
+  width = 7, height = 4.5, dpi = 300)
+```
+
+## 4.2 Histogramas simples, densidad y paneles (`grid.arrange` y `facet_wrap`)
+
+Aquí construimos dos histogramas del índice de comunicación social (`puntaje_comunicacion_social`) - uno con frecuencias absolutas y otro con estimación de densidad (`after_stat(density)`) - y los unimos lado a lado en una sola lámina usando `grid.arrange()`.
+
+```{r}
+#| label: fig-histogramas-doble
+#| warning: false
+
+hist_1 <- data_autismo |>
+  filter(!is.na(puntaje_comunicacion_social)) |>
+  ggplot(aes(x = puntaje_comunicacion_social)) +
+  geom_histogram(bins = 15, color = "white", fill = "cornflowerblue") +
+  labs(
+    title = "Frecuencia absoluta",
+    x = "Índice de comunicación social",
+    y = "Frecuencia"
+  ) +
+  theme_minimal()
+
+hist_2 <- data_autismo |>
+  filter(!is.na(puntaje_comunicacion_social)) |>
+  ggplot(aes(x = puntaje_comunicacion_social)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 15,
+                 color = "white", fill = "steelblue") +
+  labs(
+    title = "Densidad",
+    x = "Índice de comunicación social",
+    y = "Densidad"
+  ) +
+  theme_minimal()
+
+g_hist_doble <- grid.arrange(hist_1, hist_2, ncol = 2)
+
+ggsave(
+  filename = here("graficos", "03_histogramas_comunicacion_social.png"),
+  plot = g_hist_doble,
+  width = 9, height = 4, dpi = 300)
+```
+
+En este bloque empleamos `facet_wrap(~ grupo_etario)` para dividir el histograma de densidad del tiempo de evaluación clínica (`tiempo_evaluacion_min`) en tres paneles apilados, permitiendo comparar su distribución según el rango de edad del niño.
+
+```{r}
+#| label: fig-histogramas-facet
+#| warning: false
+
+g_hist_facet <- data_autismo |>
+  filter(!is.na(grupo_etario) & !is.na(tiempo_evaluacion_min)) |>
+  ggplot(aes(x = tiempo_evaluacion_min)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 15,
+                 color = "black", fill = "lightgray") +
+  facet_wrap(~ grupo_etario, nrow = 3) +
+  labs(
+    title = "Distribución del tiempo de evaluación según grupo etario",
+    x = "Tiempo de evaluación (min)",
+    y = "Densidad"
+  ) +
+  theme_minimal()
+
+g_hist_facet
+
+ggsave(filename = here("graficos", "04_histogramas_tiempo_por_edad.png"),
+  plot = g_hist_facet,
+  width = 7, height = 6, dpi = 300)
+```
+
+## 4.3 Boxplots (continuas vs. categóricas)
+
+Este diagrama de cajas y bigotes (`geom_boxplot()`) compara la mediana y el rango intercuartílico de la edad de primeras palabras (`edad_primeras_palabras_meses`) entre los niños con tamizaje negativo y positivo de TEA.
+
+```{r}
+#| label: fig-boxplot-tea
+#| warning: false
+
+g_box_palabras <- data_autismo |>
+  filter(!is.na(edad_primeras_palabras_meses)) |>
+  ggplot(aes(x = diagnostico_tea, y = edad_primeras_palabras_meses,
+             fill = diagnostico_tea)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(
+    title = "Edad de primeras palabras según tamizaje de TEA",
+    x = "Tamizaje positivo de TEA",
+    y = "Edad de primeras palabras (meses)"
+  ) +
+  theme_minimal()
+
+g_box_palabras
+
+ggsave(
+  filename = here("graficos", "05_boxplot_primeras_palabras_tea.png"),
+  plot = g_box_palabras,
+  width = 7, height = 4.5, dpi = 300
+)
+```
+
+A continuación, generamos un boxplot agrupado por dos factores (`grupo_etario` en el eje X y `diagnostico_tea` en el relleno) para visualizar cómo disminuye el tiempo de evaluación clínica a mayor edad y cómo difiere según el resultado del tamizaje.
+
+```{r}
+#| label: fig-boxplot-anova
+#| warning: false
+
+g_box_grupo <- data_autismo |>
+  filter(!is.na(grupo_etario)) |>
+  ggplot(aes(x = grupo_etario, y = tiempo_evaluacion_min,
+             fill = diagnostico_tea)) +
+  geom_boxplot() +
+  labs(
+    title = "Tiempo de evaluación según grupo etario y tamizaje de TEA",
+    x = "Grupo etario",
+    y = "Tiempo de evaluación (min)",
+    fill = "TEA positivo"
+  ) +
+  theme_minimal()
+
+g_box_grupo
+
+ggsave(
+  filename = here("graficos", "06_boxplot_tiempo_grupo_tea.png"),
+  plot = g_box_grupo,
+  width = 7.5, height = 4.5, dpi = 300
+)
+```
+
+## 4.4 Dispersión con regresión lineal y matriz de correlaciones (`GGally`)
+
+Graficamos un diagrama de dispersión (`geom_point()`) entre la edad de primeras palabras y el índice de comunicación social, superponiendo la recta de regresión lineal ajustada y su banda de confianza al 95%.
+
+```{r}
+#| label: fig-dispersion-lm
+#| message: false
+#| warning: false
+
+g_disp <- data_autismo |>
+  filter(!is.na(edad_primeras_palabras_meses) & !is.na(puntaje_comunicacion_social)) |>
+  ggplot(aes(x = edad_primeras_palabras_meses, y = puntaje_comunicacion_social)) +
+  geom_point(alpha = 0.7, color = "steelblue") +
+  geom_smooth(method = "lm", se = TRUE, color = "darkred") +
+  labs(
+    title = "Relación entre edad de primeras palabras e índice de comunicación social",
+    x = "Edad de primeras palabras (meses)",
+    y = "Índice de comunicación social (pts)"
+  ) +
+  theme_minimal()
+
+g_disp
+
+ggsave(
+  filename = here("graficos", "07_dispersion_palabras_comunicacion.png"),
+  plot = g_disp,
+  width = 7, height = 4.5, dpi = 300)
+```
+
+Finalmente, utilizamos `ggpairs()` del paquete `GGally` para construir una matriz multivariada que muestra en conjunto las distribuciones, diagramas de dispersión y coeficientes de correlación de Pearson entre las cuatro variables clínicas numéricas principales.
+
+```{r}
+#| label: fig-ggpairs
+#| message: false
+#| warning: false
+
+g_pairs <- data_autismo |>
+  select(
+    edad,
+    edad_primeras_palabras_meses,
+    puntaje_comunicacion_social,
+    tiempo_evaluacion_min
+  ) |>
+  na.omit() |>
+  ggpairs(
+    columnLabels = c("Edad", "1ras palabras", "Com. social", "Tiempo eval.")
+  )
+
+g_pairs
+
+ggsave(
+  filename = here("graficos", "08_matriz_correlaciones_ggpairs.png"),
+  plot = g_pairs,
+  width = 8, height = 7, dpi = 300)
+```

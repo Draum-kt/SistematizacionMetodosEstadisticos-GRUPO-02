@@ -1,0 +1,300 @@
+---
+title: "03 - Clustering (Jerárquico y K-Means) e Imputación Múltiple (MICE)"
+subtitle: "Grupo 02"
+author:
+  - "Capellan Yaresi Jazmín Julieta"
+  - "Ochoa Fajardo Josmary"
+  - "Quispe Gameros Luana"
+  - "Santos Vásquez Mayra Elizeth"
+  - "Zevallos Pérez William Raúl"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+# 1. Carga de paquetes y base de datos
+
+En este primer *chunk* se incluye el comando para instalar las librerías necesarias para el agrupamiento no supervisado (`factoextra`, `cluster`) y la imputación múltiple de datos perdidos (`mice`, `ggmice`).
+
+```{r}
+#| label: instalar-paquetes
+#| eval: false
+
+# install.packages(c("tidyverse", "here", "rio", "factoextra",
+#                    "cluster", "mice", "ggmice", "gtsummary", "flextable"))
+```
+
+A continuación, cargamos las librerías en memoria, verificamos que existan las carpetas de salida (`graficos/` y `resultados/`), configuramos `gtsummary` en español e importamos la base depurada `autismo_procesado_final.csv`.
+
+```{r}
+#| label: cargar-paquetes
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(here)
+library(rio)
+library(factoextra)   # Dendrogramas, método del codo y PCA K-means
+library(cluster)      # Métodos de agrupamiento
+library(mice)         # Imputación múltiple
+library(ggmice)       # Visualización de patrones e imputaciones
+library(gtsummary)    # Tablas de comparación y regresión imputada
+library(flextable)    # Exportación a Word (.docx)
+
+dir.create(here("graficos"), showWarnings = FALSE, recursive = TRUE)
+dir.create(here("resultados"), showWarnings = FALSE, recursive = TRUE)
+
+theme_gtsummary_language(language = "es")
+
+data_autismo <- import(here("datos", "autismo_procesado_final.csv")) |>
+  as_tibble()
+```
+
+# 2. Métodos de agrupamiento (Machine Learning no supervisado)
+
+En este bloque preparamos los datos para el análisis de clústeres: seleccionamos las 6 variables numéricas clínicas, eliminamos temporalmente los casos incompletos (`na.omit()`), asignamos el `id` como nombre de fila (`column_to_rownames()`) y estandarizamos todas las variables con `scale()` para que tengan media 0 y desviación estándar 1 antes de medir distancias.
+
+```{r}
+#| label: preparar-clustering
+
+data_clust <- data_autismo |>
+  select(
+    id,
+    edad,
+    resultado,
+    edad_primeras_palabras_meses,
+    puntaje_comunicacion_social,
+    tiempo_evaluacion_min,
+    consultas_pediatricas_anio
+  ) |>
+  na.omit() |>
+  column_to_rownames("id")
+
+data_escalada <- scale(data_clust)
+head(data_escalada)
+```
+
+## 2.1 Agrupamiento jerárquico (Método de Ward)
+
+Aquí calculamos la matriz de distancias euclidianas (`dist()`) entre los participantes y ejecutamos el agrupamiento jerárquico mediante el método de varianza mínima de Ward (`hclust(method = "ward.D2")`). Luego dibujamos el dendrograma cortado en $k = 2$ grupos con `fviz_dend()` y lo guardamos en `graficos/09_dendrograma_ward.png`.
+
+```{r}
+#| label: fig-dendrograma
+#| warning: false
+
+dist_autismo <- dist(data_escalada, method = "euclidean")
+hc_ward <- hclust(d = dist_autismo, method = "ward.D2")
+
+g_dend <- fviz_dend(
+  hc_ward,
+  k = 2,
+  cex = 0.4,
+  k_colors = c("#2E9FDF", "#FC4E07"),
+  color_labels_by_k = TRUE,
+  rect = TRUE,
+  main = "Dendrograma jerárquico (Método de Ward, k = 2)"
+)
+
+g_dend
+
+ggsave(
+  filename = here("graficos", "09_dendrograma_ward.png"),
+  plot = g_dend,
+  width = 9, height = 5, dpi = 300
+)
+```
+
+## 2.2 Algoritmo K-Means y visualización con PCA
+
+Antes de ejecutar K-means, usamos `fviz_nbclust(..., method = "wss")` para graficar la suma de cuadrados intra-clúster y confirmar visualmente el número óptimo de grupos ($k = 2$), exportando la figura en `graficos/10_kmeans_metodo_codo.png`.
+
+```{r}
+#| label: fig-codo-wss
+#| warning: false
+
+g_codo <- fviz_nbclust(data_escalada, kmeans, nstart = 25, method = "wss") +
+  geom_vline(xintercept = 2, linetype = 2, color = "darkred") +
+  labs(title = "Número óptimo de clústeres (Método del codo - WSS)")
+
+g_codo
+
+ggsave(
+  filename = here("graficos", "10_kmeans_metodo_codo.png"),
+  plot = g_codo,
+  width = 7, height = 4.5, dpi = 300
+)
+```
+
+Con el número de clústeres definido, aplicamos `kmeans(..., centers = 2, nstart = 25)` con una semilla fija (`set.seed(123)`) para garantizar reproducibilidad, calculamos los promedios clínicos de cada clúster en su escala original (`aggregate()`) y proyectamos los grupos mediante análisis de componentes principales con `fviz_cluster()`, guardando la imagen en `graficos/11_kmeans_clusters_pca.png`.
+
+```{r}
+#| label: fig-kmeans-pca
+#| warning: false
+
+set.seed(123)
+km_res <- kmeans(data_escalada, centers = 2, nstart = 25)
+
+# Medias por clúster en la escala original
+aggregate(data_clust, by = list(cluster = km_res$cluster), mean)
+
+g_kmeans <- fviz_cluster(
+  km_res,
+  data = data_escalada,
+  palette = c("#2E9FDF", "#FC4E07"),
+  ellipse.type = "euclid",
+  geom = "point",
+  ggtheme = theme_minimal(),
+  main = "Agrupamiento K-Means (k = 2) proyectado con PCA"
+)
+
+g_kmeans
+
+ggsave(
+  filename = here("graficos", "11_kmeans_clusters_pca.png"),
+  plot = g_kmeans,
+  width = 7.5, height = 5, dpi = 300
+)
+```
+
+# 3. Imputación múltiple de datos perdidos (`mice` y `ggmice`)
+
+## 3.1 Diagnóstico de valores perdidos
+
+En este *chunk* seleccionamos las 9 variables que intervienen en el modelo multivariado, contamos cuántos valores faltantes (`NA`) tiene cada columna mediante `colSums(is.na())` y generamos el mapa de patrones de datos perdidos con `ggmice::plot_pattern()`, exportándolo en `graficos/12_patron_datos_perdidos_mice.png`.
+
+```{r}
+#| label: fig-patron-na
+#| warning: false
+
+input_mice <- data_autismo |>
+  select(
+    edad,
+    genero,
+    ictericia_al_nacer,
+    diagnostico_autismo,
+    edad_primeras_palabras_meses,
+    puntaje_comunicacion_social,
+    tiempo_evaluacion_min,
+    consultas_pediatricas_anio,
+    diagnostico_tea
+  ) |>
+  mutate(
+    genero = relevel(as.factor(genero), ref = "Femenino"),
+    ictericia_al_nacer = relevel(as.factor(ictericia_al_nacer), ref = "No"),
+    diagnostico_autismo = relevel(as.factor(diagnostico_autismo), ref = "No"),
+    diagnostico_tea = relevel(as.factor(diagnostico_tea), ref = "No")
+  )
+
+colSums(is.na(input_mice))
+
+g_patron <- ggmice::plot_pattern(input_mice, square = TRUE, rotate = TRUE)
+g_patron
+
+ggsave(
+  filename = here("graficos", "12_patron_datos_perdidos_mice.png"),
+  plot = g_patron,
+  width = 8, height = 5, dpi = 300
+)
+```
+
+## 3.2 Ejecución de la imputación múltiple (`m = 20`, método `pmm`)
+
+Aquí ejecutamos `mice()` para generar 20 conjuntos de datos imputados (`m = 20`, `maxit = 20`, `seed = 123`), aplicando el método de coincidencia de medias predictivas (`"pmm"`) exclusivamente sobre las tres variables continuas con valores faltantes (`edad`, `edad_primeras_palabras_meses` y `puntaje_comunicacion_social`) y dejando `""` en las variables completas.
+
+```{r}
+#| label: ejecutar-mice
+
+names(input_mice)
+
+data_imputada <- mice(
+  input_mice,
+  m = 20,
+  method = c(
+    "pmm",  # edad
+    "",     # genero
+    "",     # ictericia_al_nacer
+    "",     # diagnostico_autismo
+    "pmm",  # edad_primeras_palabras_meses
+    "pmm",  # puntaje_comunicacion_social
+    "",     # tiempo_evaluacion_min
+    "",     # consultas_pediatricas_anio
+    ""      # diagnostico_tea
+  ),
+  maxit = 20,
+  seed = 123,
+  print = FALSE
+)
+
+data_imputada
+```
+
+## 3.3 Validación gráfica de valores imputados
+
+En este bloque utilizamos `ggmice()` para comparar mediante diagramas de cajas y puntos (`geom_boxplot()` + `geom_jitter()`) la distribución de los datos originales observados (`.imp = 0`, en azul) frente a las 20 imputaciones generadas (`.imp = 1` a `20`), verificando que los valores estimados sean plausibles y se mantengan dentro del rango real. La figura se guarda en `graficos/13_validacion_mice_primeras_palabras.png`.
+
+```{r}
+#| label: fig-validacion-mice
+#| warning: false
+
+g_imp_palabras <- ggmice(data_imputada, aes(x = .imp, y = edad_primeras_palabras_meses)) +
+  geom_jitter(height = 0, width = 0.25, alpha = 0.4) +
+  geom_boxplot(width = 0.5, linewidth = 0.8, alpha = 0.55, outlier.shape = NA) +
+  labs(
+    title = "Validación de imputaciones: Edad de primeras palabras",
+    x = "Número de imputación (0 = Observado)",
+    y = "Edad de primeras palabras (meses)"
+  )
+
+g_imp_palabras
+
+ggsave(
+  filename = here("graficos", "13_validacion_mice_primeras_palabras.png"),
+  plot = g_imp_palabras,
+  width = 8, height = 4.5, dpi = 300
+)
+```
+
+## 3.4 Regresión logística multivariada con datos imputados
+
+Finalmente, ajustamos el modelo de regresión logística multivariada sobre las 20 bases imputadas mediante `with(glm(..., family = binomial))`, combinamos los coeficientes y errores estándar con `tbl_regression()` (recuperando los 292 registros completos) y exportamos la **Tabla 5** a `resultados/tabla_05_regresion_imputada_mice.docx`.
+
+```{r}
+#| label: regresion-imputada
+#| message: false
+#| warning: false
+
+tabla_multi_imputada <- data_imputada |>
+  with(
+    glm(
+      diagnostico_tea ~ edad + genero + ictericia_al_nacer +
+        diagnostico_autismo + edad_primeras_palabras_meses +
+        puntaje_comunicacion_social + tiempo_evaluacion_min,
+      family = binomial(link = "logit")
+    )
+  ) |>
+  tbl_regression(
+    exponentiate = TRUE,
+    conf.int = TRUE,
+    pvalue_fun = ~ style_pvalue(.x, digits = 3),
+    estimate_fun = ~ style_number(.x, digits = 2),
+    label = list(
+      edad ~ "Edad (años)",
+      genero ~ "Sexo",
+      ictericia_al_nacer ~ "Ictericia neonatal",
+      diagnostico_autismo ~ "Antecedente familiar de TEA",
+      edad_primeras_palabras_meses ~ "Edad de primeras palabras (meses)",
+      puntaje_comunicacion_social ~ "Índice de comunicación social",
+      tiempo_evaluacion_min ~ "Tiempo de evaluación (min)"
+    )
+  ) |>
+  bold_labels() |>
+  bold_p(t = 0.05) |>
+  modify_header(estimate = "**OR ajustado (MICE)**", p.value = "**Valor P**")
+
+tabla_multi_imputada
+
+tabla_multi_imputada |>
+  as_flex_table() |>
+  save_as_docx(path = here("resultados", "tabla_05_regresion_imputada_mice.docx"))
+```

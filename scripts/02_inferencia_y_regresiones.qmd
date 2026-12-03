@@ -1,0 +1,361 @@
+---
+title: "02 - Tamaño de Muestra, Bondad de Ajuste, Pruebas Paramétricas y Regresiones"
+subtitle: "Grupo 02"
+author:
+  - "Capellan Yaresi Jazmín Julieta"
+  - "Ochoa Fajardo Josmary"
+  - "Quispe Gameros Luana"
+  - "Santos Vásquez Mayra Elizeth"
+  - "Zevallos Pérez William Raúl"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+# 1. Carga de paquetes y base de datos
+
+En este primer *chunk* se muestra el comando para instalar las librerías requeridas para el cálculo de tamaño de muestra (`epiR`), evaluación de homogeneidad de varianzas (`car`), tablas de regresión (`gtsummary`, `flextable`) y diagnóstico de multicolinealidad (`performance`).
+
+```{r}
+#| label: instalar-paquetes
+#| eval: false
+
+# install.packages(c("tidyverse", "here", "rio", "epiR",
+#                    "car", "gtsummary", "flextable", "performance"))
+```
+
+A continuación, cargamos los paquetes en memoria, aseguramos la carpeta `resultados/` e importamos `autismo_procesado_final.csv`, convirtiendo las variables categóricas a factores y fijando sus categorías de referencia con `relevel()` (`Femenino` y `No`) para interpretar correctamente los modelos de regresión.
+
+```{r}
+#| label: cargar-paquetes
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(here)
+library(rio)
+library(epiR)         # Tamaño de muestra y poder estadístico
+library(car)          # Prueba de Levene
+library(gtsummary)    # Tablas de regresión y tbl_merge()
+library(flextable)    # Exportación a Word (.docx)
+library(performance)  # Evaluación de colinealidad (VIF)
+
+dir.create(here("graficos"), showWarnings = FALSE, recursive = TRUE)
+dir.create(here("resultados"), showWarnings = FALSE, recursive = TRUE)
+
+theme_gtsummary_language(language = "es")
+
+data_autismo <- import(here("datos", "autismo_procesado_final.csv")) |>
+  as_tibble() |>
+  mutate(
+    grupo_etario = factor(grupo_etario, levels = c("4-5 años", "6-8 años", "9-11 años")),
+    genero = relevel(as.factor(genero), ref = "Femenino"),
+    ictericia_al_nacer = relevel(as.factor(ictericia_al_nacer), ref = "No"),
+    diagnostico_autismo = relevel(as.factor(diagnostico_autismo), ref = "No"),
+    diagnostico_tea = relevel(as.factor(diagnostico_tea), ref = "No")
+  )
+```
+
+# 2. Cálculo de tamaño de muestra (`epiR`)
+
+## 2.1 Estudio transversal (prevalencia esperada)
+
+Utilizamos `epi.sssimpleestb()` del paquete `epiR` para estimar el tamaño de muestra necesario en un estudio transversal, asumiendo una prevalencia esperada de tamizaje positivo de 48.3% (`Py = 0.483`), una precisión absoluta del 5% (`epsilon = 0.05`) y un nivel de confianza del 95%.
+
+```{r}
+#| label: muestra-prevalencia
+
+epi.sssimpleestb(
+  N = NA,
+  Py = 0.483,
+  epsilon = 0.05,
+  error = "absolute",
+  se = 1,
+  sp = 1,
+  nfractional = FALSE,
+  conf.level = 0.95
+)
+```
+
+## 2.2 Estudio de casos y controles
+
+Aquí aplicamos `epi.sscc()` para calcular cuántos casos y controles no emparejados (`method = "unmatched"`) se requieren para detectar un *Odds Ratio* mínimo de 2.0 (`OR = 2.0`), considerando una exposición del 27% en controles (`p0 = 0.27`), poder estadístico del 80% y confianza del 95%.
+
+```{r}
+#| label: muestra-casos-controles
+
+epi.sscc(
+  OR = 2.0,
+  p1 = NA,
+  p0 = 0.27,
+  n = NA,
+  power = 0.80,
+  r = 1,
+  phi.coef = 0,
+  design = 1,
+  sided.test = 2,
+  conf.level = 0.95,
+  method = "unmatched",
+  nfractional = FALSE,
+  fleiss = FALSE
+)
+```
+
+# 3. Pruebas de bondad de ajuste
+
+## 3.1 Normalidad con Shapiro-Wilk (datos continuos)
+
+Antes de aplicar pruebas paramétricas como la *t* de Student o el ANOVA, evaluamos con `shapiro.test()` si nuestras tres variables clínicas continuas (`edad_primeras_palabras_meses`, `puntaje_comunicacion_social` y `tiempo_evaluacion_min`) siguen una distribución normal ($p > 0.05$).
+
+```{r}
+#| label: shapiro-normalidad
+
+shapiro.test(data_autismo$edad_primeras_palabras_meses)
+shapiro.test(data_autismo$puntaje_comunicacion_social)
+shapiro.test(data_autismo$tiempo_evaluacion_min)
+```
+
+## 3.2 Bondad de ajuste Chi-cuadrado (datos categóricos)
+
+En este *chunk* aplicamos la prueba de bondad de ajuste de Chi-cuadrado (`chisq.test()`) para contrastar si las frecuencias observadas de tamizaje negativo y positivo (151 vs. 141) difieren estadísticamente de una distribución teórica equilibrada del 50% y 50%.
+
+```{r}
+#| label: chi-bondad-ajuste
+
+table(data_autismo$diagnostico_tea)
+chisq.test(x = c(151, 141), p = c(0.50, 0.50))
+```
+
+# 4. Regresión lineal simple
+
+A continuación, ajustamos un modelo de regresión lineal simple con `lm()` para evaluar cuánto varía el índice de comunicación social ($Y$) en función de la edad de primeras palabras en meses ($X$), resumimos el ajuste con `tbl_regression()` y exportamos la **Tabla 2** a Word (`resultados/tabla_02_regresion_lineal.docx`).
+
+```{r}
+#| label: regresion-lineal
+#| warning: false
+
+modelo_lineal <- lm(
+  puntaje_comunicacion_social ~ edad_primeras_palabras_meses,
+  data = data_autismo
+)
+
+summary(modelo_lineal)
+
+tabla_lm <- modelo_lineal |>
+  tbl_regression(
+    intercept = TRUE,
+    estimate_fun = function(x) style_sigfig(x, digits = 4),
+    pvalue_fun   = function(x) style_pvalue(x, digits = 3),
+    label = list(
+      edad_primeras_palabras_meses ~ "Edad de primeras palabras (meses)"
+    )
+  ) |>
+  modify_caption("Regresión lineal simple: índice de comunicación social según edad de primeras palabras")
+
+tabla_lm
+
+tabla_lm |>
+  as_flex_table() |>
+  save_as_docx(path = here("resultados", "tabla_02_regresion_lineal.docx"))
+```
+
+# 5. Prueba t de Student para muestras independientes
+
+En este bloque comparamos el promedio de `tiempo_evaluacion_min` entre niños con tamizaje negativo y positivo de TEA. Primero calculamos medias y desviaciones estándar por grupo, luego verificamos los supuestos de normalidad por subgrupo (`shapiro.test()`) e igualdad de varianzas (`var.test()`) y finalmente ejecutamos la prueba *t* clásica (`t.test(..., var.equal = TRUE)`).
+
+```{r}
+#| label: prueba-t
+
+# Resumen por grupo
+data_autismo |>
+  group_by(diagnostico_tea) |>
+  summarise(
+    n = n(),
+    media = mean(tiempo_evaluacion_min, na.rm = TRUE),
+    de = sd(tiempo_evaluacion_min, na.rm = TRUE)
+  )
+
+# Supuesto 1: Normalidad por grupo
+data_autismo |>
+  filter(diagnostico_tea == "No") |>
+  pull(tiempo_evaluacion_min) |>
+  shapiro.test()
+
+data_autismo |>
+  filter(diagnostico_tea == "Sí") |>
+  pull(tiempo_evaluacion_min) |>
+  shapiro.test()
+
+# Supuesto 2: Igualdad de varianzas (Prueba F)
+var.test(tiempo_evaluacion_min ~ diagnostico_tea, data = data_autismo)
+
+# Prueba t clásica (varianzas iguales)
+t.test(tiempo_evaluacion_min ~ diagnostico_tea,
+       data = data_autismo, var.equal = TRUE)
+```
+
+# 6. Análisis de Varianza (ANOVA de una vía y Tukey HSD)
+
+Aquí evaluamos si el tiempo de evaluación clínica difiere significativamente entre los tres grupos etarios (`4-5 años`, `6-8 años`, `9-11 años`). Verificamos normalidad en cada grupo con `shapiro.test()`, homogeneidad de varianzas con `leveneTest()`, aplicamos el modelo `aov()` y realizamos las comparaciones múltiples por pares mediante `TukeyHSD()`.
+
+```{r}
+#| label: anova-tukey
+#| warning: false
+
+data_anova <- data_autismo |>
+  filter(!is.na(grupo_etario))
+
+# Resumen por grupo etario
+data_anova |>
+  group_by(grupo_etario) |>
+  summarise(
+    n = n(),
+    media = mean(tiempo_evaluacion_min, na.rm = TRUE),
+    de = sd(tiempo_evaluacion_min, na.rm = TRUE)
+  )
+
+# Supuesto 1: Normalidad por grupo etario
+data_anova |>
+  group_by(grupo_etario) |>
+  summarise(p_shapiro = shapiro.test(tiempo_evaluacion_min)$p.value)
+
+# Supuesto 2: Homogeneidad de varianzas
+leveneTest(tiempo_evaluacion_min ~ grupo_etario, data = data_anova)
+
+# ANOVA de una vía y comparaciones post-hoc Tukey HSD
+res_anova <- aov(tiempo_evaluacion_min ~ grupo_etario, data = data_anova)
+summary(res_anova)
+TukeyHSD(res_anova)
+```
+
+# 7. Regresión logística binaria: univariada y multivariada
+
+Ahora modelamos la probabilidad de tamizaje positivo de TEA (`diagnostico_tea`, excluyendo `resultado` por separación perfecta). Primero estimamos los *Odds Ratios* (OR) crudos mediante `tbl_uvregression()`, luego ejecutamos la selección automática de variables (`step()` hacia atrás, hacia adelante y paso a paso) comparando el AIC, evaluamos multicolinealidad con `check_collinearity()` (VIF) y fusionamos los modelos crudo y ajustado con `tbl_merge()` para exportarlos en `resultados/tabla_03_regresion_logistica.docx`.
+
+```{r}
+#| label: logistica-univ-multi
+#| message: false
+#| warning: false
+
+data_log <- data_autismo |>
+  select(
+    diagnostico_tea, edad, genero, ictericia_al_nacer,
+    diagnostico_autismo, edad_primeras_palabras_meses,
+    puntaje_comunicacion_social, tiempo_evaluacion_min
+  ) |>
+  na.omit()
+
+# 7.1 Análisis univariado (OR no ajustado)
+tabla_log_univ <- data_log |>
+  tbl_uvregression(
+    include = c(edad, genero, ictericia_al_nacer, diagnostico_autismo,
+                edad_primeras_palabras_meses, puntaje_comunicacion_social,
+                tiempo_evaluacion_min),
+    y = diagnostico_tea,
+    method = glm,
+    method.args = list(family = binomial),
+    exponentiate = TRUE,
+    conf.int = TRUE,
+    hide_n = TRUE,
+    add_estimate_to_reference_rows = FALSE,
+    pvalue_fun = ~ style_pvalue(.x, digits = 3),
+    estimate_fun = ~ style_number(.x, digits = 2),
+    label = list(
+      edad ~ "Edad (años)",
+      genero ~ "Sexo",
+      ictericia_al_nacer ~ "Ictericia neonatal",
+      diagnostico_autismo ~ "Antecedente familiar de TEA",
+      edad_primeras_palabras_meses ~ "Edad de primeras palabras (meses)",
+      puntaje_comunicacion_social ~ "Índice de comunicación social",
+      tiempo_evaluacion_min ~ "Tiempo de evaluación (min)"
+    )
+  ) |>
+  bold_labels() |>
+  bold_p(t = 0.05) |>
+  modify_header(estimate = "**OR crudo**", p.value = "**Valor P**")
+
+# 7.2 Selección automática de variables (AIC) y colinealidad (VIF)
+modelo_completo <- glm(
+  diagnostico_tea ~ edad + genero + ictericia_al_nacer + diagnostico_autismo +
+    edad_primeras_palabras_meses + puntaje_comunicacion_social +
+    tiempo_evaluacion_min,
+  data = data_log,
+  family = binomial(link = "logit")
+)
+
+multi_backward <- step(modelo_completo, direction = "backward", trace = FALSE)
+multi_forward  <- step(modelo_completo, direction = "forward", trace = FALSE)
+multi_stepwise <- step(modelo_completo, direction = "both", trace = FALSE)
+
+AIC(multi_backward, multi_forward, multi_stepwise)
+performance::check_collinearity(multi_stepwise, ci = NULL)
+
+# 7.3 Tabla multivariada (OR ajustado) y fusión con tbl_merge()
+tabla_log_multi <- multi_stepwise |>
+  tbl_regression(
+    exponentiate = TRUE,
+    conf.int = TRUE,
+    pvalue_fun = ~ style_pvalue(.x, digits = 3),
+    estimate_fun = ~ style_number(.x, digits = 2),
+    label = list(
+      edad ~ "Edad (años)",
+      edad_primeras_palabras_meses ~ "Edad de primeras palabras (meses)",
+      puntaje_comunicacion_social ~ "Índice de comunicación social",
+      tiempo_evaluacion_min ~ "Tiempo de evaluación (min)"
+    )
+  ) |>
+  bold_labels() |>
+  bold_p(t = 0.05) |>
+  modify_header(estimate = "**OR ajustado**", p.value = "**Valor P**")
+
+tabla_log_final <- tbl_merge(
+  tbls = list(tabla_log_univ, tabla_log_multi),
+  tab_spanner = c("**Univariado**", "**Multivariado**")
+)
+
+tabla_log_final
+
+tabla_log_final |>
+  as_flex_table() |>
+  save_as_docx(path = here("resultados", "tabla_03_regresion_logistica.docx"))
+```
+
+# 8. Regresión de Poisson (variable de conteo)
+
+Finalmente, ajustamos modelos de regresión de Poisson (`family = poisson`) utilizando `tbl_uvregression()` sobre la variable de conteo `consultas_pediatricas_anio` para estimar las Razones de Tasas de Incidencia (IRR) e intervalos de confianza al 95%, exportando la **Tabla 4** en `resultados/tabla_04_regresion_poisson.docx`.
+
+```{r}
+#| label: regresion-poisson
+#| message: false
+#| warning: false
+
+tabla_poisson <- data_autismo |>
+  tbl_uvregression(
+    include = c(diagnostico_tea, ictericia_al_nacer, diagnostico_autismo, edad),
+    y = consultas_pediatricas_anio,
+    method = glm,
+    method.args = list(family = poisson),
+    exponentiate = TRUE,
+    conf.int = TRUE,
+    hide_n = TRUE,
+    add_estimate_to_reference_rows = FALSE,
+    pvalue_fun = ~ style_pvalue(.x, digits = 3),
+    estimate_fun = ~ style_number(.x, digits = 2),
+    label = list(
+      diagnostico_tea ~ "Tamizaje positivo de TEA",
+      ictericia_al_nacer ~ "Ictericia neonatal",
+      diagnostico_autismo ~ "Antecedente familiar de TEA",
+      edad ~ "Edad (años)"
+    )
+  ) |>
+  bold_labels() |>
+  bold_p(t = 0.05) |>
+  modify_header(estimate = "**IRR no ajustado**", p.value = "**Valor P**")
+
+tabla_poisson
+
+tabla_poisson |>
+  as_flex_table() |>
+  save_as_docx(path = here("resultados", "tabla_04_regresion_poisson.docx"))
+```
