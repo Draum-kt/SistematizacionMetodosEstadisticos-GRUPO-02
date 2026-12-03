@@ -34,6 +34,7 @@ Sistematizar los procedimientos de análisis estadístico mediante documentos re
 ## Integrantes — Grupo 02
 - Capellan Yaresi Jazmín Julieta
 - Ochoa Fajardo Josmary
+- Pariona Medina Yessenia
 - Quispe Gameros Luana
 - Santos Vásquez Mayra Elizeth
 - Zevallos Pérez William Raúl
